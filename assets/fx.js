@@ -75,6 +75,60 @@
     el.addEventListener('pointerleave', () => { el.style.transition = 'transform .5s ease-out'; el.style.transform = ''; });
   });
 
+  /* ---- five steps: scrolling draws the line, and each step lights as the line reaches it ---- */
+  if (!calm) $$('.u-path').forEach(box => {
+    const sec = box.closest('section'), wrap = box.closest('.wrap');
+    const clip = box.querySelector('clipPath rect'), line = box.querySelector('.ink'), walker = box.querySelector('.u-walker'), steps = $$('li', box);
+    const wide = matchMedia('(min-width: 901px)'), tall = matchMedia('(min-width: 901px) and (min-height: 560px)');
+    const long = line.getTotalLength(), points = Array.from({ length: 241 }, (_, i) => line.getPointAtLength(long * i / 240));
+    const heightAt = x => {
+      const j = Math.max(1, points.findIndex(p => p.x >= x)), a = points[j - 1], b = points[j] || a;
+      return a.y + (b.y - a.y) * Math.min(1, Math.max(0, (x - a.x) / (b.x - a.x || 1)));
+    };
+    const limit = v => Math.min(1, Math.max(0, v));
+    let target = 0, shown = 0, frame = 0;
+    box.classList.add('run');
+
+    function paint() {
+      shown += (target - shown) * .14;
+      if (Math.abs(target - shown) < .001) shown = target;
+      if (wide.matches) {
+        const x = shown * 1000;
+        clip.setAttribute('width', x.toFixed(1));
+        walker.style.transform = `translate(${(shown * box.clientWidth).toFixed(1)}px, ${heightAt(x).toFixed(1)}px)`;
+        walker.style.opacity = shown > .004 && shown < .996 ? 1 : 0;
+        steps.forEach((li, i) => li.classList.toggle('on', x >= 88 + 200 * i));
+      }
+      frame = shown !== target ? requestAnimationFrame(paint) : 0;
+    }
+    function read() {
+      const vh = innerHeight;
+      if (!wide.matches) {                       // phone: a step lights when it is well inside the screen
+        steps.forEach((li, i) => {
+          const on = li.getBoundingClientRect().top < vh * .74;
+          li.classList.toggle('on', on);
+          if (i) steps[i - 1].classList.toggle('done', on);
+        });
+        return;
+      }
+      if (sec.classList.contains('pin')) {
+        const head = parseFloat(getComputedStyle(wrap).top) || 0, lead = vh * .35, top = sec.getBoundingClientRect().top;
+        target = limit((lead - top) / (lead - head + (sec.offsetHeight - wrap.offsetHeight) * .86));
+      } else target = limit((vh * .85 - box.getBoundingClientRect().top) / (vh * .5));
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    function fit() {
+      sec.classList.toggle('pin', tall.matches);
+      read();
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
+    tall.addEventListener('change', fit);
+    addEventListener('scroll', read, { passive: true });
+    addEventListener('resize', read);
+    fit();
+    shown = target; paint();
+  });
+
   if (calm || !window.gsap || !window.ScrollTrigger) return;
   const { gsap } = window;
 
@@ -96,8 +150,11 @@
     });
   });
 
-  $$('[data-path]').forEach(el => gsap.fromTo(el, { strokeDasharray: 1, strokeDashoffset: 1 },
-    { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: el.closest('.u-path'), start: 'top 80%', end: 'bottom 62%', scrub: .5 } }));
+  /* client tiles arrive one after another */
+  $$('.u-logos').forEach(el => gsap.from(el.children, {
+    y: 36, opacity: 0, scale: .92, duration: .7, ease: 'back.out(1.5)', stagger: .07, clearProps: 'transform,opacity',
+    scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+  }));
 
   $$('[data-rise-words]').forEach(el => gsap.from($$('.pill-img', el), {
     clipPath: 'inset(0% 50% 0% 50% round 99px)', duration: .9, ease: 'power3.inOut', stagger: .14, clearProps: 'clipPath',
