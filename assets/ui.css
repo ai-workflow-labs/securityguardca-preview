@@ -106,10 +106,10 @@ main>.band:has(+ .round).u-trusted,main>.band:has(+ .arc).u-trusted{padding-bott
 .u-flow .card a,.u-areas-arches a,.u-marquee a{position:relative;display:block;overflow:hidden;text-decoration:none;color:#fff;background:#222}
 .u-flow .card a{aspect-ratio:3/4;border-radius:22px}
 /* service photos are shown whole */
-figure>.fill{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(22px) brightness(.7)}
+figure>img.fill{position:absolute!important;inset:-30px!important;width:calc(100% + 60px)!important;height:calc(100% + 60px)!important;max-width:none;object-fit:cover!important;filter:blur(22px) brightness(.7)}
 :where(figure:has(>.fill)){position:relative;overflow:hidden}
 :where(figure:has(>.fill)>img){position:relative}
-figure:has(>.fill)>img{object-fit:contain!important}
+figure:has(>.fill)>img:not(.fill){object-fit:contain!important}
 .u-book:not(.is3d) figure,.u-drum:not(.is3d) figure{min-height:0!important;aspect-ratio:16/9!important;align-self:center}
 .s3d.is3d.u-book .u-stagein,.s3d.is3d.u-drum .u-stagein{container-type:inline-size;justify-content:center}
 .s3d.is3d.u-book .u-deck,.s3d.is3d.u-drum .u-deck{container-type:size;flex:0 1 36cqw}
