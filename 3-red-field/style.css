@@ -4,12 +4,13 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em}
 
 .f3{background:var(--red);color:#fff}
 .f3 h2,.f3 .legal,.f3 .foot-brand p,.f3 .foot-offices,.f3 .foot-phone small,.f3 .foot-guides,.f3 .foot-guides li{color:#fff}
-.f3 .foot-cta,.f3 .foot-offices,.f3 .foot-guides,.f3 .legal{border-color:rgba(255,255,255,.35)}
+.f3 .foot-offices,.f3 .foot-guides,.f3 .legal{border-color:rgba(255,255,255,.35)}
 .f3 .foot-tel{border-color:rgba(255,255,255,.6)}
+.f3 .foot-cta{background:#000}
+.f3 .foot-cta .btn{background:var(--red);border-color:var(--red)}
 .f3 .btn{background:#000;border-color:#000}
 .f3 .btn:hover{background:#fff;border-color:#fff;color:#000}
 .f3 .foot-brand .brand img{filter:brightness(0) invert(1)}
-.f3 .foot-word{-webkit-text-stroke-color:rgba(255,255,255,.45)}
 
 /* the red field is the form itself: solid brand red on the film */
 .t-red .fhero-tel{padding:8px 22px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--red)}

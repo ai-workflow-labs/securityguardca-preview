@@ -49,7 +49,7 @@ h3{font-size:var(--t-h3);line-height:1.3}
 .deck-rail li.on{color:#fff}
 .deck-rail li.on::before{width:40px;background:var(--red)}
 
-.f4 .foot-line{font-size:var(--t-state)}
+
 
 @media (max-width:900px){
  

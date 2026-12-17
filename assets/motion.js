@@ -110,10 +110,6 @@
     }));
   });
 
-  /* footer slides out from under the page */
-  const under = $('.foot-in');
-  if (under) gsap.from(under, { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-
   const thread = $('.thread');
   if (thread) gsap.to(thread, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
 

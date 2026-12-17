@@ -45,7 +45,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.022em}
 .ly-rail li.on{color:#000;font-weight:600}
 .ly-rail li.on::before{width:40px;background:var(--red)}
 
-.f8 .foot-line{font-size:var(--t-state)}
+
 
 @media (max-width:900px){
  
