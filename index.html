@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>OnGuard redesign: eight homepage options</title>
+<title>OnGuard redesign: nine homepage options</title>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
 <style>
@@ -52,7 +52,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 
 <div class="all" id="all">
 <main>
-<h1>OnGuard Security: eight homepage options</h1>
+<h1>OnGuard Security: nine homepage options</h1>
 <p>Pick an option here or from the bar above. Switch with the left and right arrow keys, and see each one as a desktop or a phone. The quote forms are previews and send nothing.</p>
 <h2>Five premium options</h2>
 <ul>
@@ -62,11 +62,12 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 <li><a class="card" href="#4-depth-stack"><img src="assets/thumbs/4-depth-stack.webp" alt="" width="720" height="405" loading="lazy"><div><h3>4. Depth Stack</h3><p>Clean and sharp. Service cards stack in depth.</p></div></a></li>
 <li><a class="card" href="#5-night-shift"><img src="assets/thumbs/5-night-shift.webp" alt="" width="720" height="405" loading="lazy"><div><h3>5. Night Shift</h3><p>The page tells one night on post, hour by hour.</p></div></a></li>
 </ul>
-<h2>Three 3D options</h2>
+<h2>Four 3D options</h2>
 <ul>
 <li><a class="card" href="#6-3d-shift-flight"><img src="assets/thumbs/6-3d-shift-flight.webp" alt="" width="720" height="405" loading="lazy"><div><h3>6. Shift Flight</h3><p>Scroll flies from the first call to the first report.</p></div></a></li>
 <li><a class="card" href="#7-3d-property-ring"><img src="assets/thumbs/7-3d-property-ring.webp" alt="" width="720" height="405" loading="lazy"><div><h3>7. Property Ring</h3><p>Ten property types on a ring that turns with the scroll.</p></div></a></li>
 <li><a class="card" href="#8-live-watch"><img src="assets/thumbs/8-live-watch.webp" alt="" width="720" height="405" loading="lazy"><div><h3>8. Live Watch</h3><p>One site shown as layers that lift apart: post, patrol, report.</p></div></a></li>
+<li><a class="card" href="#9-night-post-3d"><img src="assets/thumbs/9-night-post-3d.webp" alt="" width="720" height="405" loading="lazy"><div><h3>9. Night Post 3D (new)</h3><p>A real 3D property at night. Scroll to follow the shift, drag to look around.</p></div></a></li>
 </ul>
 </main>
 </div>
@@ -74,7 +75,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(
 <script>
 (() => {
   const OPTIONS = [['1-ledger','1 Ledger'],['2-full-frame','2 Full Frame'],['3-red-field','3 Red Field'],['4-depth-stack','4 Depth Stack'],
-    ['5-night-shift','5 Night Shift'],['6-3d-shift-flight','6 Shift Flight'],['7-3d-property-ring','7 Property Ring'],['8-live-watch','8 Live Watch']];
+    ['5-night-shift','5 Night Shift'],['6-3d-shift-flight','6 Shift Flight'],['7-3d-property-ring','7 Property Ring'],['8-live-watch','8 Live Watch'],['9-night-post-3d','9 Night Post 3D']];
   const $ = id => document.getElementById(id);
   const tabs = $('tabs'), stage = $('stage'), view = $('view'), all = $('all'), tools = $('tools'), open = $('open');
   let shown = '';
