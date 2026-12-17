@@ -1,0 +1,9 @@
+/* Sticky 3D sections. Each design styles the plain list; these rules only apply once scene3d.js adds .is3d. */
+.s3d.is3d{height:calc(100svh - var(--head-h) + (var(--steps) - 1) * 68svh)}
+.s3d.is3d .s3d-stage{position:sticky;top:var(--head-h);height:calc(100svh - var(--head-h));overflow:hidden}
+/* hidden steps stay readable by screen readers and reachable by keyboard: focus scrolls to them */
+.s3d.is3d .s3d-slide .s3d-text{opacity:0;pointer-events:none;transition:opacity .12s ease-in}
+.s3d.is3d .s3d-slide.on .s3d-text{opacity:1;pointer-events:auto;transition:opacity .3s ease-out .12s}
+.s3d-rail{margin:0;padding:0;list-style:none}
+/* each step passes the stage's perspective on to its picture */
+.s3d.is3d .s3d-slide{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}

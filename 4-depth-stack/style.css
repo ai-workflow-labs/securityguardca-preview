@@ -1,0 +1,68 @@
+/* 4 Depth Stack: white and black, one red action, photographs doing the work */
+:root{--display:"Switzer","Segoe UI",system-ui,sans-serif;--body:"Switzer","Segoe UI",system-ui,sans-serif;--r:8px;--max:1240px;--head-h:76px;--line:#e6e6e6;--gap-sec:clamp(72px,8vw,120px)}
+body{color:#474747;font-size:16px}
+.band{--fg:#111}
+.b-black,.b-red,.b-char{--fg:#fff}
+.band h3{color:inherit}
+.u-book h3,.u-voices h3{color:inherit}
+h1,h2,h3{font-weight:600;letter-spacing:-.022em}
+h1{color:#000}
+h1{line-height:1.06}
+h2{line-height:1.14}
+h3{font-size:var(--t-h3);line-height:1.3}
+.s3d-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+.btn{font-weight:600;font-size:15.5px}
+.site-head{border-bottom:1px solid var(--line)}
+.nav{font-weight:500;font-size:15px}
+.nav-actions .btn{min-height:44px;font-size:14.5px}
+
+/* hero */
+
+/* services: a plain grid of cards, which becomes a deck in depth on wide screens */
+.deck-sec{background:#000;color:#c9c9c9}
+.deck-sec h2,.deck-sec h3{color:#fff}
+
+.deck-in>header h2{max-width:18ch;margin:0 0 40px}
+.deck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:48px 24px}
+.deck figure{position:relative;margin:0 0 20px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#1b1b1b}
+.deck figure img{width:100%;height:100%;object-fit:cover}
+.s3d-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.deck .no{margin:0 0 10px;font-size:14px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.deck .no span{color:#6d6d6d;font-weight:500}
+.deck h3{font-size:clamp(1.5rem,1.2rem + .9vw,2.125rem);line-height:1.15;margin:0 0 12px}
+.deck .s3d-text>p{margin:0 0 20px;max-width:34ch}
+.s3d-link{display:inline-flex;align-items:center;gap:10px;min-height:40px;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;border-bottom:2px solid var(--red)}
+.s3d-link:hover{color:#fff}
+.s3d-link svg{transition:translate .2s}
+.s3d-link:hover svg{translate:4px 0}
+.deck-rail{display:none}
+
+.is3d .deck-in{position:relative;height:100%;padding-top:0;padding-bottom:0}
+.is3d .deck-in>header{position:absolute;left:var(--pad);top:clamp(28px,6svh,64px);width:340px;z-index:2}
+.is3d .deck-in>header h2{font-size:1.5rem;margin:0}
+.is3d .deck{display:block;position:absolute;inset:0 var(--pad);perspective:1700px;perspective-origin:68% 30%}
+.is3d .deck figure{position:absolute;right:0;top:54%;translate:0 -50%;margin:0;width:min(calc(100% - 410px),calc((100svh - var(--head-h) - 210px)*1.6));transform-origin:50% 100%;will-change:transform;box-shadow:0 -18px 50px rgba(0,0,0,.5)}
+.is3d .deck .s3d-text{position:absolute;left:0;top:clamp(170px,30svh,290px);width:340px}
+.is3d .deck-rail{display:block;position:absolute;left:var(--pad);bottom:clamp(20px,5svh,48px);width:340px}
+.deck-rail li{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:13.5px;color:#6f6f6f;transition:color .25s}
+.deck-rail li::before{content:"";width:18px;height:2px;background:#333;transition:width .25s,background-color .25s}
+.deck-rail li.on{color:#fff}
+.deck-rail li.on::before{width:40px;background:var(--red)}
+
+.f4 .foot-line{font-size:var(--t-state)}
+
+@media (max-width:900px){
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ .deck{grid-template-columns:1fr;gap:40px}
+}
+
+.t-depth.capsule .site-head .bar{border-radius:14px}
+.t-depth .fhero-copy h1{max-width:21ch;font-size:clamp(2.125rem,1.2rem + 2.4vw,3.5rem)}
+.t-depth .fhero-form{border-radius:16px}
+.t-depth .fhero-form .submit{border-radius:8px}

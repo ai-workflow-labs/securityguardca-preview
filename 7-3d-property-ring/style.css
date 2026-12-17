@@ -1,0 +1,41 @@
+/* 7 Property Ring: white, red, then the ring on black */
+:root{--display:"Onest","Segoe UI",sans-serif;--body:"Onest","Segoe UI",sans-serif;--r:99px}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.site-head{border-bottom:1px solid #ececec}
+
+.s3d-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+
+/* ten kinds of property: a plain grid, or a ring that turns as you scroll */
+.ring-sec header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 48px;margin-bottom:36px}
+.ring-sec h2{margin:0;max-width:20ch}
+.ring-sec header p{margin:0;color:var(--muted)}
+.ring{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:32px 16px}
+.ring figure{position:relative;margin:0 0 14px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#222}
+.ring figure img{width:100%;height:100%;object-fit:cover}
+.ring h3{font-size:1.0625rem;margin:0 0 6px;letter-spacing:-.02em}
+.ring .s3d-text p{margin:0 0 10px;font-size:14px}
+.s3d-link{display:inline-flex;align-items:center;gap:10px;min-height:40px;font-weight:700;font-size:14px;color:inherit;text-decoration:none;border-bottom:2px solid var(--red)}
+.s3d-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+.ring-count{display:none}
+
+.is3d .ring-in{position:relative;height:100%;padding-top:0;padding-bottom:0;max-width:none}
+.is3d.ring-sec header{position:absolute;left:0;right:0;top:clamp(20px,4.5svh,52px);display:block;text-align:center;margin:0}
+.is3d.ring-sec h2{max-width:none;font-size:clamp(1.5rem,1.2rem + .9vw,2.125rem)}
+.is3d.ring-sec header p{margin-top:6px;font-size:14px}
+.is3d .ring{display:block;position:absolute;inset:0;perspective:1700px;perspective-origin:50% 44%}
+.is3d .ring figure{position:absolute;left:50%;top:46%;translate:-50% -50%;margin:0;width:min(340px,26vw,calc((100svh - var(--head-h) - 330px)*.75));will-change:transform,opacity;box-shadow:0 30px 50px rgba(0,0,0,.14)}
+.is3d .ring .s3d-text{position:absolute;left:50%;bottom:clamp(56px,8svh,84px);translate:-50% 0;width:min(620px,90vw);text-align:center}
+.is3d .ring h3{font-size:1.5rem}
+.is3d .ring .s3d-text p{font-size:15.5px;margin-bottom:8px}
+.is3d .ring-count{display:block;position:absolute;left:0;right:0;bottom:clamp(14px,2.6svh,28px);margin:0;text-align:center;font-size:13px;font-weight:600;color:#999;font-variant-numeric:tabular-nums}
+.ring-count b{color:var(--red)}
+
+@media (max-width:900px){
+ 
+ 
+ 
+ 
+ 
+ .ring{grid-template-columns:1fr 1fr}
+}
+

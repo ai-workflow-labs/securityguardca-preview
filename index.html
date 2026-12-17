@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OnGuard redesign: eight homepage options</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;background:#000;color:#fff;font:400 16px/1.6 "General Sans","Segoe UI",system-ui,sans-serif}
+.switch{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid #2b2b2b}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1 1 320px;min-width:0;padding:3px}
+button,.open{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:0;border-radius:99px;background:#1b1b1b;color:#fff;font:500 14px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+button:hover,.open:hover{background:#333}
+button[aria-pressed=true]{background:#E02B20}
+button:focus-visible,.open:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.tools{display:flex;gap:6px;margin-left:auto}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;background:#111}
+iframe{width:100%;height:100%;border:0;background:#000}
+.phone iframe{width:390px;max-width:100%;height:min(844px,100% - 24px);align-self:center;border:8px solid #2e2e2e;border-radius:36px;box-sizing:content-box}
+.all{flex:1;min-height:0;overflow:auto}
+main{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,64px) 20px}
+h1{font-size:clamp(1.75rem,1.2rem + 2.2vw,3rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.025em}
+main>p{margin:0;color:#c9c9c9;max-width:62ch}
+h2{font-size:1.375rem;margin:44px 0 18px;padding-top:24px;border-top:1px solid #2b2b2b}
+h3{font-size:1.125rem;margin:0}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.card{display:block;height:100%;color:inherit;text-decoration:none;background:#151515;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px #2b2b2b;transition:translate .2s ease-out}
+.card:hover{translate:0 -4px;box-shadow:inset 0 0 0 1px #E02B20}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.card div{padding:16px 20px 20px}
+.card p{margin:6px 0 0;color:#bdbdbd;font-size:14.5px}
+@media (max-width:700px){.tools .device{display:none}.phone iframe{width:100%;height:100%;border:0;border-radius:0;box-sizing:border-box}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<nav class="switch" aria-label="Design options">
+  <div class="tabs" id="tabs"></div>
+  <div class="tools" id="tools" hidden>
+    <button class="device" type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+    <button class="device" type="button" data-device="phone" aria-pressed="false">Phone</button>
+    <a class="open" id="open" target="_blank" rel="noopener">Open full page</a>
+  </div>
+</nav>
+
+<div class="stage" id="stage" hidden><iframe id="view" title="Selected design" allow="autoplay"></iframe></div>
+
+<div class="all" id="all">
+<main>
+<h1>OnGuard Security: eight homepage options</h1>
+<p>Pick an option here or from the bar above. Switch with the left and right arrow keys, and see each one as a desktop or a phone. The quote forms are previews and send nothing.</p>
+<h2>Five premium options</h2>
+<ul>
+<li><a class="card" href="#1-ledger"><img src="assets/thumbs/1-ledger.webp" alt="" width="720" height="405"><div><h3>1. Ledger</h3><p>Editorial serif. Service pages turn like a book as you scroll.</p></div></a></li>
+<li><a class="card" href="#2-full-frame"><img src="assets/thumbs/2-full-frame.webp" alt="" width="720" height="405" loading="lazy"><div><h3>2. Full Frame</h3><p>Floating menu. Stacked service cards and a turning row of property types.</p></div></a></li>
+<li><a class="card" href="#3-red-field"><img src="assets/thumbs/3-red-field.webp" alt="" width="720" height="405" loading="lazy"><div><h3>3. Red Field</h3><p>Brand red form card, arched sections, services on a rolling drum.</p></div></a></li>
+<li><a class="card" href="#4-depth-stack"><img src="assets/thumbs/4-depth-stack.webp" alt="" width="720" height="405" loading="lazy"><div><h3>4. Depth Stack</h3><p>Clean and sharp. Service cards stack in depth.</p></div></a></li>
+<li><a class="card" href="#5-night-shift"><img src="assets/thumbs/5-night-shift.webp" alt="" width="720" height="405" loading="lazy"><div><h3>5. Night Shift</h3><p>The page tells one night on post, hour by hour.</p></div></a></li>
+</ul>
+<h2>Three 3D options</h2>
+<ul>
+<li><a class="card" href="#6-3d-shift-flight"><img src="assets/thumbs/6-3d-shift-flight.webp" alt="" width="720" height="405" loading="lazy"><div><h3>6. Shift Flight</h3><p>Scroll flies from the first call to the first report.</p></div></a></li>
+<li><a class="card" href="#7-3d-property-ring"><img src="assets/thumbs/7-3d-property-ring.webp" alt="" width="720" height="405" loading="lazy"><div><h3>7. Property Ring</h3><p>Ten property types on a ring that turns with the scroll.</p></div></a></li>
+<li><a class="card" href="#8-live-watch"><img src="assets/thumbs/8-live-watch.webp" alt="" width="720" height="405" loading="lazy"><div><h3>8. Live Watch</h3><p>One site shown as layers that lift apart: post, patrol, report.</p></div></a></li>
+</ul>
+</main>
+</div>
+
+<script>
+(() => {
+  const OPTIONS = [['1-ledger','1 Ledger'],['2-full-frame','2 Full Frame'],['3-red-field','3 Red Field'],['4-depth-stack','4 Depth Stack'],
+    ['5-night-shift','5 Night Shift'],['6-3d-shift-flight','6 Shift Flight'],['7-3d-property-ring','7 Property Ring'],['8-live-watch','8 Live Watch']];
+  const $ = id => document.getElementById(id);
+  const tabs = $('tabs'), stage = $('stage'), view = $('view'), all = $('all'), tools = $('tools'), open = $('open');
+  let shown = '';
+
+  const go = slug => { location.hash = slug; };
+  const buttons = [['', 'All'], ...OPTIONS].map(([slug, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.dataset.slug = slug;
+    b.onclick = () => go(slug);
+    tabs.append(b);
+    return b;
+  });
+
+  function render() {
+    const slug = OPTIONS.some(o => o[0] === location.hash.slice(1)) ? location.hash.slice(1) : '';
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.slug === slug));
+    tabs.querySelector('[aria-pressed=true]').scrollIntoView({block: 'nearest', inline: 'nearest'});
+    stage.hidden = tools.hidden = !slug;
+    all.hidden = !!slug;
+    const url = slug ? slug + '/index.html' : 'about:blank';
+    if (slug !== shown) view.contentWindow.location.replace(url);   // replace: Back steps through options, not frames
+    shown = slug;
+    open.href = url;
+  }
+
+  function arrows(e) {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.closest?.('input,select,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+    const i = OPTIONS.findIndex(o => o[0] === shown), step = e.key === 'ArrowRight' ? 1 : -1;
+    go(OPTIONS[i < 0 ? 0 : (i + step + OPTIONS.length) % OPTIONS.length][0]);
+  }
+
+  document.querySelectorAll('[data-device]').forEach(b => b.onclick = () => {
+    stage.classList.toggle('phone', b.dataset.device === 'phone');
+    document.querySelectorAll('[data-device]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  addEventListener('keydown', arrows);
+  view.addEventListener('load', () => { try { view.contentWindow.addEventListener('keydown', arrows); } catch (e) {} });
+  addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>

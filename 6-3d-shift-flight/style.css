@@ -1,0 +1,43 @@
+/* 6 Shift Flight: black stage, film and form first, then red and white */
+:root{--display:"Clash Grotesk","Segoe UI",sans-serif;--body:"General Sans","Segoe UI",sans-serif;--r:99px}
+h1,h2,h3{font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+.site-head{background:#000;--nav-fg:#fff;border-bottom:1px solid #1f1f1f}
+
+.s3d-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+
+/* from first call to first report: a plain grid, or a flight through the photos */
+.flight h2{color:#fff;margin:0 0 40px;max-width:20ch}
+.fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:48px 24px}
+.fl figure{position:relative;margin:0 0 18px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#161616}
+.fl figure img{width:100%;height:100%;object-fit:cover}
+.fl .no{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--red)}
+.fl .no span{color:#6f6f6f}
+.fl h3{margin:0 0 8px;font-size:clamp(1.25rem,1.05rem + .7vw,1.75rem)}
+.fl .s3d-text>p:not(.no){margin:0}
+.fl-rail{display:none}
+
+.is3d .fl-in{position:relative;height:100%;padding-top:0;padding-bottom:0;max-width:none}
+.is3d.flight h2{position:absolute;left:0;right:0;top:clamp(20px,4svh,40px);margin:0 auto;text-align:center;font-size:1.25rem;letter-spacing:-.02em;max-width:none}
+.is3d .fl{display:block;position:absolute;inset:0;perspective:1400px;perspective-origin:50% 42%}
+.is3d .fl figure{position:absolute;left:50%;top:44%;translate:-50% -50%;margin:0;width:min(860px,60vw,calc((100svh - var(--head-h) - 310px)*1.78));will-change:transform,opacity;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.is3d .fl .s3d-text{position:absolute;left:50%;bottom:clamp(70px,10svh,96px);translate:-50% 0;width:min(680px,90vw);text-align:center}
+.is3d .fl .no{margin-bottom:4px}
+.is3d .fl h3{margin-bottom:6px}
+.is3d .fl-rail{display:block;position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(16px,3svh,28px)}
+.fl-rail ul{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:var(--max);margin:0 auto}
+.fl-rail li{border-top:2px solid #262626;padding-top:8px;font-size:12.5px;color:#6b6b6b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s,border-color .25s}
+.fl-rail li.on{border-color:var(--red);color:#fff}
+
+.f6{border-top:1px solid #222}
+
+@media (max-width:900px){
+ 
+ 
+ 
+ 
+ 
+ .fl{grid-template-columns:1fr}
+}
+
+/* words sit low on the film */
+@media (min-width:901px){.t-flight .fhero-copy{align-self:end;margin-bottom:12px}}

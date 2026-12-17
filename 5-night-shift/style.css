@@ -1,0 +1,62 @@
+/* 5 Night Shift: black first, the night story, then red and white */
+:root{--display:"Schibsted Grotesk","Segoe UI",sans-serif;--body:"Schibsted Grotesk","Segoe UI",sans-serif;--mono:"JetBrains Mono",monospace;--r:100px}
+h1,h2,h3{font-weight:700;letter-spacing:-.032em;text-wrap:balance}
+.site-head{background:#000;--nav-fg:#fff;border-bottom:1px solid #222}
+
+.night{position:relative;margin-top:calc(var(--curve)*-1);border-radius:var(--curve) var(--curve) 0 0;background:#000;color:#fff;padding:var(--sec) 0 calc(40px + var(--curve));transition:background-color .6s ease,color .6s ease}
+.night[data-tone=late]{background:var(--char)}
+.night[data-tone=dawn]{background:var(--mist);color:var(--ink)}
+.night h2{max-width:18ch}
+.night h2,.night h3{color:inherit}
+.note{font:500 14px var(--mono);opacity:.75}
+.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.chapters{list-style:none;margin:0;padding:0}
+.chapter{min-height:78vh;display:flex;flex-direction:column;justify-content:center}
+.js .chapter{opacity:.32;transition:opacity .35s ease-out}
+.js .chapter.on{opacity:1}
+.stamp{font:600 1rem var(--mono);color:var(--red-hot);margin-bottom:6px}
+.night[data-tone=dawn] .stamp{color:var(--red)}
+.chapter h3{font-size:var(--t-h3);font-weight:600}
+.chapter p{font-size:var(--t-lead);max-width:42ch}
+.chapter figure{display:none;margin:12px 0 0}
+.stage{position:sticky;top:calc(var(--head-h) + 24px);display:grid;gap:16px;margin-top:8vh}
+.clock{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:24px}
+.clock span{font:600 clamp(2.5rem,3.6vw,3.5rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em;min-width:5ch}
+.clock i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--red-hot) calc(var(--p)*100%),rgba(127,127,127,.35) 0)}
+.shots{position:relative;aspect-ratio:16/9.6;background:#111;overflow:hidden;border-radius:28px}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.12;transition:opacity .6s ease-out,scale 1.4s cubic-bezier(.2,.7,.2,1)}
+.shots img.on{opacity:1;scale:1}
+.log{font:500 14px/1.5 var(--mono);min-height:150px;display:flex;flex-direction:column;justify-content:flex-start}
+.log li{display:none;gap:16px;padding:7px 0;border-bottom:1px solid rgba(127,127,127,.3)}
+.log li.on{display:flex}
+.log time{color:var(--red-hot);flex:none}
+.night[data-tone=dawn] .log time{color:var(--red)}
+
+.f5{border-top:4px solid var(--red)}
+
+@media (max-width:900px){
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ .story{grid-template-columns:1fr}
+ .stage{display:none}
+ .chapter{min-height:0;padding:28px 0 28px 22px;border-left:2px solid var(--red)}
+ .js .chapter{opacity:1}
+ .chapter figure{display:block}
+ .chapter figure img{width:100%;border-radius:18px}
+ .night,.night[data-tone]{background:#000;color:#fff}
+ .night[data-tone] .stamp{color:var(--red-hot)}
+}
+
+/* night: a dark glass form */
+.t-night .fhero-form{background:rgba(10,10,10,.8);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 70px rgba(0,0,0,.45)}
+.t-night .fhero-form .qsub,.t-night .fhero-form .fine{color:#c4c4c4}
+.t-night .fhero-form .field .err{color:#ffb4ae}
+.t-night .fhero-form h2{color:#fff}
+.t-night .fhero-tel{font-family:var(--mono);letter-spacing:-.04em}
+.t-night .fhero-list li{font-family:var(--mono);font-size:12.5px}

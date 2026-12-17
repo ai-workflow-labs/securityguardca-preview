@@ -1,0 +1,8 @@
+/* 1 Ledger: white, black and red with an editorial serif */
+:root{--display:"Zodiak",Georgia,serif;--body:"General Sans","Segoe UI",sans-serif;--r:99px}
+h1,h2,h3{font-weight:600;letter-spacing:-.018em}
+.site-head{border-bottom:1px solid #ececec}
+
+/* square-shouldered capsule menu over the film */
+.t-ledger.capsule .site-head .bar{border-radius:18px}
+.t-ledger .fhero-copy h1{letter-spacing:-.012em}
